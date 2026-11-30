@@ -4,15 +4,20 @@
 #include <vector>
 
 #include "order.h"
+using OrderIterator = std::vector<Order>::iterator;
 
 class OrderBook {
     public: 
-        void addOrder();
-        bool sellOrder();
+        void addOrder(const Order& order);
+        void cancelOrder(int orderId);
+        void matchOrders();
+        void printOrders();
 
     private:
-        std::vector<Order> asks_;
-        std::vector<Order> bids_;
+        std::vector<Order> orders;
+        OrderIterator findMatch(OrderIterator orderIt, int quantity, bool fulMatch = false);
+        void executeOrder(OrderIterator &order, OrderIterator &matchIt);
+        void printOrder(const Order& order);
 
 };
 

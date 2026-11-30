@@ -1,11 +1,30 @@
 #include <orderbook.h>
 
-void OrderBook::addOrder()
+void OrderBook::addOrder(const Order &order)
 {
-    
 }
 
-bool OrderBook::sellOrder()
+void OrderBook::cancelOrder(int orderId)
 {
-    return false;
+}
+
+void OrderBook::matchOrders()
+{
+}
+
+void OrderBook::printOrders()
+{
+}
+
+OrderIterator OrderBook::findMatch(OrderIterator orderIt, int quantity, bool fulMatch)
+{
+    return OrderIterator();
+}
+
+void OrderBook::executeOrder(OrderIterator &order, OrderIterator &matchIt)
+{
+}
+
+void OrderBook::printOrder(const Order &order)
+{
 }
