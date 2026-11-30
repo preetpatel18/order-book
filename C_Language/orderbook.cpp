@@ -1,19 +1,11 @@
 #include <orderbook.h>
 
-void OrderBook::addLimitOrder()
+void OrderBook::addOrder()
 {
+    
 }
 
-void OrderBook::addMarketOrder()
-{
-}
-
-bool OrderBook::sellLimitOrder()
-{
-    return false;
-}
-
-bool OrderBook::sellMarketOrder()
+bool OrderBook::sellOrder()
 {
     return false;
 }

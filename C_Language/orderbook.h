@@ -7,10 +7,8 @@
 
 class OrderBook {
     public: 
-        void addLimitOrder();
-        void addMarketOrder();
-        bool sellLimitOrder();
-        bool sellMarketOrder();
+        void addOrder();
+        bool sellOrder();
 
     private:
         std::vector<Order> asks_;

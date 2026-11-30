@@ -2,28 +2,31 @@
 #ifndef ORDER_H
 #define ORDER_H
 
-enum Side {
-    BID, 
-    SELL
-};
+enum class Side {
+    Buy, Sell
+}; // Bids, Asks
 
-enum Type {
-    LIMIT, 
-    MARKET
+enum class OrderType {
+    Limit,
+    Market, 
+    GoodTillCanceled, 
+    FillOrKill_Limit
 };
 
 class Order {
     public:
-        Order(Side side, int32_t price, uint32_t quantity, uint16_t orderId);
+        Order(Side side, OrderType orderType ,int32_t price, uint32_t quantity, uint16_t orderId);
         
         // GETTERS
         Side getSide();
+        OrderType getOrderType();
         int32_t getPrice();
         uint64_t getQuantity();
         uint32_t getOrderID();
 
         // SETTERS
         void setSide(Side side);
+        void setOrderType(OrderType orderType);
         void setPrice(int32_t price);
         void setQuantity(uint64_t quantity);
         void setOrderID(uint32_t id);
@@ -31,6 +34,7 @@ class Order {
 
     private:
         Side side_;
+        OrderType orderType_;
         int32_t price_;
         uint32_t quantity_;
         uint16_t orderID_;

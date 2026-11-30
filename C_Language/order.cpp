@@ -1,8 +1,9 @@
 #include "order.h";
 
 
-Order::Order(Side side, int32_t price, uint32_t quantity, uint16_t orderId)
+Order::Order(Side side, OrderType orderType, int32_t price, uint32_t quantity, uint16_t orderId)
     : side_(side)
+    , orderType_(orderType)
     , price_(price)
     , quantity_(quantity)
     , orderID_(orderId) {}
@@ -11,6 +12,11 @@ Order::Order(Side side, int32_t price, uint32_t quantity, uint16_t orderId)
 Side Order::getSide() 
 { 
     return side_; 
+}
+
+OrderType Order::getOrderType()
+{
+    return orderType_;
 }
 
 int32_t Order::getPrice() 
@@ -32,6 +38,11 @@ uint32_t Order::getOrderID()
 void Order::setSide(Side side) 
 { 
     side_ = side; 
+}
+
+void Order::setOrderType(OrderType orderType)
+{
+    orderType_ = orderType;
 }
 
 void Order::setPrice(int32_t price) 
