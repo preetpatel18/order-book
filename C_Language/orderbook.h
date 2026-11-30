@@ -13,7 +13,8 @@ class OrderBook {
         bool sellMarketOrder();
 
     private:
-        std::vector<Order> order_;
+        std::vector<Order> asks_;
+        std::vector<Order> bids_;
 
 };
 
