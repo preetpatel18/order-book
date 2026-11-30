@@ -1,12 +1,12 @@
 #include "order.h";
 
 
-Order::Order(Side side, OrderType orderType, int32_t price, uint32_t quantity, uint16_t orderId)
+Order::Order(Side side, OrderType orderType, int32_t price, uint32_t quantity)
     : side_(side)
     , orderType_(orderType)
     , price_(price)
     , quantity_(quantity)
-    , orderID_(orderId) {}
+    , orderID_( 0 ) {}
         
 // GETTERS
 Side Order::getSide() 
@@ -58,4 +58,9 @@ void Order::setQuantity(uint64_t quantity)
 void Order::setOrderID(uint32_t id) 
 { 
     orderID_ = id; 
+}
+
+void Order::incrementID()
+{
+    orderID_ ++;
 }

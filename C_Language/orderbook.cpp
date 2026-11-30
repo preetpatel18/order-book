@@ -25,6 +25,12 @@ void OrderBook::executeOrder(OrderIterator &order, OrderIterator &matchIt)
 {
 }
 
-void OrderBook::printOrder(const Order &order)
+void OrderBook::printOrder(Order &order)
 {
+    std::cout << "Order ID: " << order.getOrderID()
+              << ", Type: " << static_cast<int>(order.getOrderType())
+              << ", Side: " << (order.getSide() == Side::Buy ? "BUY" : "SELL")
+              << ", Price: " << order.getPrice()
+              << ", Quantity: " << order.getQuantity()
+              << std::endl;
 }

@@ -15,7 +15,7 @@ enum class OrderType {
 
 class Order {
     public:
-        Order(Side side, OrderType orderType ,int32_t price, uint32_t quantity, uint16_t orderId);
+        Order(Side side, OrderType orderType ,int32_t price, uint32_t quantity);
         
         // GETTERS
         Side getSide();
@@ -38,6 +38,8 @@ class Order {
         int32_t price_;
         uint32_t quantity_;
         uint16_t orderID_;
+        
+        void incrementID();
 };
 
 

@@ -2,6 +2,7 @@
 #define ORDERBOOK_H;
 
 #include <vector>
+#include <iostream>
 
 #include "order.h"
 using OrderIterator = std::vector<Order>::iterator;
@@ -17,7 +18,7 @@ class OrderBook {
         std::vector<Order> orders;
         OrderIterator findMatch(OrderIterator orderIt, int quantity, bool fulMatch = false);
         void executeOrder(OrderIterator &order, OrderIterator &matchIt);
-        void printOrder(const Order& order);
+        void printOrder(Order& order);
 
 };
 
