@@ -26,4 +26,3 @@ Finding best Bids & asks
 - Cached best price pointer: Keep the best bids and best ask in a variable and update them only when a level empties or a better price arrives.
 - Bitmap / Bitset scan: Mark each non-empty price level with one bit, then find the next active level with CPU instructions such as ctz/clz (I think it's built in). Taking O(1) per 64 levels.
 - Hierarchical bitmaps (van emde boas style): Several layers of bitmap find the next price in O(log log U) where U is the size of the price range.
-
