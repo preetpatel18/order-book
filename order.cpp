@@ -1,4 +1,4 @@
-#include "order.h";
+#include "order.h"
 
 
 Order::Order(Side side, OrderType orderType, int32_t price, uint32_t quantity)

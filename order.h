@@ -1,6 +1,7 @@
-#include <cstdint>
 #ifndef ORDER_H
 #define ORDER_H
+
+#include <cstdint>
 
 enum class Side {
     Buy, Sell
@@ -43,4 +44,4 @@ class Order {
 };
 
 
-#endif ORDER_H
+#endif

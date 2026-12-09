@@ -1,14 +1,18 @@
 #include <orderbook.h>
 
-void OrderBook::addOrder(Order &order)
+// ik this is incorrect -> Need to be able to use execute order and set everything up!
+void OrderBook::addOrder(Side side, int orderId, OrderType type, int32_t price, int quantity)
 {
-    if (order.getSide() == Side::Buy) {
+    Order order (side, type, price, quantity);
+    
+    if (side == Side::Buy) {
         _bids.push_back(order);
     } else {
         _asks.push_back(order);
     }
 }
 
+// Could be Simpler
 void OrderBook::cancelOrder(int orderId)
 {
     bool found = false;
@@ -38,7 +42,7 @@ void OrderBook::cancelOrder(int orderId)
 
 void OrderBook::matchOrders()
 {
-    
+
 }
 
 void OrderBook::printOrders()
