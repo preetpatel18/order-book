@@ -9,7 +9,7 @@ using OrderIterator = std::vector<Order>::iterator;
 
 class OrderBook {
     public: 
-        void addOrder(const Order& order);
+        void addOrder(Order& order);
         void cancelOrder(int orderId);
         void matchOrders();
         void printOrders();
