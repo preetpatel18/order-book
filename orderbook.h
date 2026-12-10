@@ -1,6 +1,6 @@
-#ifndef ORDERBOOK_H;
-#define ORDERBOOK_H;
-
+#ifndef ORDERBOOK_H
+#define ORDERBOOK_H
+        
 #include <vector>
 #include <iostream>
 
@@ -9,17 +9,19 @@ using OrderIterator = std::vector<Order>::iterator;
 
 class OrderBook {
     public: 
-        void addOrder(const Order& order);
+        OrderBook() = default;
+        void addOrder(Side side, OrderType type, int32_t price, int quantity);
         void cancelOrder(int orderId);
         void matchOrders();
         void printOrders();
 
     private:
-        std::vector<Order> orders;
+        std::vector<Order> _bids;
+        std::vector<Order> _asks;
         OrderIterator findMatch(OrderIterator orderIt, int quantity, bool fulMatch = false);
         void executeOrder(OrderIterator &order, OrderIterator &matchIt);
         void printOrder(Order& order);
 
 };
 
-#endif ORDERBOOK_H;
+#endif // ORDERBOOK_H

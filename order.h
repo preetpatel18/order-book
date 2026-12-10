@@ -1,6 +1,7 @@
-#include <cstdint>
 #ifndef ORDER_H
 #define ORDER_H
+
+#include <cstdint>
 
 enum class Side {
     Buy, Sell
@@ -33,14 +34,16 @@ class Order {
         
 
     private:
+        // to create a new order with a unique next id
+        static inline int nextOrderID = 0;
+
         Side side_;
         OrderType orderType_;
         int32_t price_;
         uint32_t quantity_;
         uint16_t orderID_;
         
-        void incrementID();
 };
 
 
-#endif ORDER_H
+#endif
