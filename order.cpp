@@ -6,7 +6,7 @@ Order::Order(Side side, OrderType orderType, int32_t price, uint32_t quantity)
     , orderType_(orderType)
     , price_(price)
     , quantity_(quantity)
-    , orderID_( 0 ) {}
+    , orderID_( nextOrderID++ ) {}
         
 // GETTERS
 Side Order::getSide() 
@@ -58,9 +58,4 @@ void Order::setQuantity(uint64_t quantity)
 void Order::setOrderID(uint32_t id) 
 { 
     orderID_ = id; 
-}
-
-void Order::incrementID()
-{
-    orderID_ ++;
 }
