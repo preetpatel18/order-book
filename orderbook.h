@@ -10,7 +10,7 @@ using OrderIterator = std::vector<Order>::iterator;
 class OrderBook {
     public: 
         OrderBook() = default;
-        void addOrder(Side side, int orderId, OrderType type, int32_t price, int quantity);
+        void addOrder(Side side, OrderType type, int32_t price, int quantity);
         void cancelOrder(int orderId);
         void matchOrders();
         void printOrders();

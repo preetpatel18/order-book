@@ -1,7 +1,7 @@
 #include <orderbook.h>
 
 // ik this is incorrect -> Need to be able to use execute order and set everything up!
-void OrderBook::addOrder(Side side, int orderId, OrderType type, int32_t price, int quantity)
+void OrderBook::addOrder(Side side, OrderType type, int32_t price, int quantity)
 {
     Order order (side, type, price, quantity);
     
