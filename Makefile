@@ -20,7 +20,7 @@ HEADER_FILES = $(foreach dir, $(SRC_DIRS), $(wildcard $(dir)/*.h))
 # Object Files:
 OBJECT_FILES = $(SOURCE_FILES:.cpp=.o)
 
-all: $(TARGET) run
+all: $(TARGET) run clean
 
 # Target for Building the main
 # EX: g++ -c main.cpp -o main.o
