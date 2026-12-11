@@ -7,9 +7,15 @@ CXXFLAGS = -std=c++23 -Wall -Wextra -g
 # Target: 
 TARGET = main
 
+# Source Directories
+SRC_DIRS = \
+	. \
+	order \
+	orderbook
+
 # Source Files:
-SOURCE_FILES = $(wildcard $(SRC_DIR)/*.cpp)
-HEADER_FILES = $(wildcard $(SRC_DIR)/*.h)
+SOURCE_FILES = $(foreach dir, $(SRC_DIRS), $(wildcard $(dir)/*.cpp))
+HEADER_FILES = $(foreach dir, $(SRC_DIRS), $(wildcard $(dir)/*.h))
 
 # Object Files:
 OBJECT_FILES = $(SOURCE_FILES:.cpp=.o)
@@ -31,4 +37,4 @@ run: $(TARGET)
 
 # Clean rule to remove generated files
 clean:
-	rm -f $(TARGET) *.o
+	rm -f $(TARGET) $(OBJECT_FILES)
