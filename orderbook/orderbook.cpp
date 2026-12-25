@@ -102,9 +102,33 @@ void OrderBook::cancelOrder(int orderId)
     std::cerr << "Order ID " << orderId << " not found." << std::endl;
 }
 
+// GREEDY MATCHING ALGORITHM
 void OrderBook::matchOrders()
 {
+    int bid = findNewest(_bids);
+    int ask = findNewest(_asks);
+    if(bid == -1 && ask == -1) return;
 
+    // new order can have match
+    bool isBid = ask == -1 || (bid != -1 && _bids[bid].getOrderID() >= _asks[ask].getOrderID());
+
+    std::vector<Order>& ownBook = isBid ? _bids : _asks;
+    std::vector<Order>& otherBook = isBid ? _asks : _bids;
+    OrderIterator order = ownBook.begin() + (isBid ? bid : ask);
+
+    // Check if the order is a Fill or Kill limit order
+    bool fillOrKill = order -> getOrderType() == OrderType::FillOrKill_Limit;
+
+    while(order -> getQuantity() > 0) {
+        OrderIterator match = findMatch(order, order -> getQuantity(), fillOrKill);
+        if(match == otherBook.end()) break;
+        executeOrder(order, match); 
+    }
+
+    // Only Limit Orders may stay in the book
+    if(order -> getQuantity() > 0 || order -> getOrderType() != OrderType::Limit) {
+        ownBook.erase(order);
+    }
 }
 
 void OrderBook::printOrders()
