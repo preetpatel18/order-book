@@ -38,7 +38,27 @@ namespace {
             book[i-1] = temp;
         }
     }
-    
+
+    // LINEAR SEARCH. Time: O(n), Space: O(1)
+    // IDs are not sorted (the book is sorted by price), so check one by one.
+    int findById(std::vector<Order>& book, uint32_t id) {
+        for (int i = 0; i < (book.size()); ++i) {
+            if (book[i].getOrderID() == id) return i;
+        }
+        return -1;
+    }
+
+    // MAXIMUM SEARCH. Time: O(n), Space: O(1)
+    int findNewest(std::vector<Order>& book) {
+        int newest = -1;
+        for (int i = 0; i < static_cast<int>(book.size()); ++i) {
+            if (newest == -1 || book[i].getOrderID() > book[newest].getOrderID()) {
+                newest = i;
+            }
+        }
+        return newest;
+    }
+
 }
 
 // ik this is incorrect -> Need to be able to use execute order and set everything up!
