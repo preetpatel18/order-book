@@ -1,5 +1,10 @@
 #include "orderbook.h"
 
+
+// n = orders on one side of teh book, k = orders filled by one incoming order.
+// The best order is kept at the BACK
+// _bids: prices ascending _ask: prices descending
+
 // ik this is incorrect -> Need to be able to use execute order and set everything up!
 void OrderBook::addOrder(Side side, OrderType type, int32_t price, int quantity)
 {
