@@ -5,6 +5,27 @@
 // The best order is kept at the BACK
 // _bids: prices ascending _ask: prices descending
 
+
+namespace {
+    // BINARY SEARCH: Find the index where an order with the given price should be inserted.
+    // O(log n) time complexity, Space O(1)
+    int findInsertIndex (std::vector<Order>& book, int32_t price, Side side) { 
+        int low = 0;
+        int high = book.size();
+        
+        while (low < high) {
+            int mid = low + (high - low) / 2;
+            int32_t midPrice = book[mid].getPrice();
+
+            bool worse = side == Side::Buy ? midPrice < price : midPrice > price;
+
+            if(worse) low = mid+1;
+            else high = mid;
+        }
+        return low;
+    }
+}
+
 // ik this is incorrect -> Need to be able to use execute order and set everything up!
 void OrderBook::addOrder(Side side, OrderType type, int32_t price, int quantity)
 {
