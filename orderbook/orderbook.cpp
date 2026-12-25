@@ -58,21 +58,28 @@ namespace {
         }
         return newest;
     }
-
+    
+    // Can the incoming order trade with the resting one? Time: O(1)
+    bool crosses(Order& incoming, Order& resting) {
+        return incoming.getSide() == Side::Buy
+            ? incoming.getPrice() >= resting.getPrice()
+            : incoming.getPrice() <= resting.getPrice();
+    }
 }
 
 // ik this is incorrect -> Need to be able to use execute order and set everything up!
 void OrderBook::addOrder(Side side, OrderType type, int32_t price, int quantity)
 {
-    Order order (side, type, price, quantity);
-    
-    if (side == Side::Buy) {
-       insertSorted(_bids, order);
-       std::cout << "Added Buy Order: " << order.getOrderID() << std::endl;
-    } else {
-       insertSorted(_asks, order);
-       std::cout << "Added Sell Order: " << order.getOrderID() << std::endl;
+    if (quantity <= 0) {
+        std::cout << "Quantity must be greater than zero." << std::endl;
+        return;
     }
+
+    if (type == OrderType::Market) {
+        price = side == Side::Buy ? INT32_MAX : INT32_MIN;
+    }
+    insertSorted(side == Side::Buy ? _bids : _asks, Order(side, type, price, quantity));
+    matchOrders();
 }
 
 // Could be Simpler
