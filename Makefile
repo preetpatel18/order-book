@@ -2,7 +2,7 @@
 CXX = clang++
 
 # Compiler flags
-CXXFLAGS = -std=c++23 -Wall -Wextra -g
+CXXFLAGS = -std=c++23 -Wall -Wextra -g -O2
 
 # Target: 
 TARGET = main
@@ -34,6 +34,11 @@ $(TARGET): $(OBJECT_FILES)
 # Run main Program. 
 run: $(TARGET)
 	./$(TARGET)
+
+# Time the dataset and add a row to results.csv
+graph: $(TARGET)
+	./$(TARGET) --record
+	
 
 # Clean rule to remove generated files
 clean:

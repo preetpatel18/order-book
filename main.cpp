@@ -36,7 +36,7 @@ std::vector<Row> loadOrders(const std::string& path) {
     return rows;
 }
 
-int main() {
+int main(int argc, char* argv[]) {
     std::vector<Row> rows = loadOrders("orders.csv");
     if (rows.empty()) {
         std::cout << "Could not load orders.csv\n";
@@ -56,15 +56,17 @@ int main() {
 
     double ms = std::chrono::duration<double, std::milli>(end - start).count();
     double nsPerOrder = ms * 1e6 / rows.size();
-    std::time_t now = std::time(nullptr);
-
-    // Append one timestamped result per run.
-    bool isNew = !std::ifstream("results.csv");
-    std::ofstream results("results.csv", std::ios::app);
-    if (isNew) results << "timestamp,orders,total_ms,ns_per_order\n";
-    results << std::put_time(std::localtime(&now), "%F %T") << ','
-            << rows.size() << ',' << ms << ',' << nsPerOrder << '\n';
-
     std::cout << rows.size() << " orders in " << ms << " ms ("
               << nsPerOrder << " ns per order)\n";
+
+    // Save a timestamped row only when asked to (make graph).
+    if (argc > 1 && std::string(argv[1]) == "--record") {
+        std::time_t now = std::time(nullptr);
+        bool isNew = !std::ifstream("results.csv");
+        std::ofstream results("results.csv", std::ios::app);
+        if (isNew) results << "timestamp,orders,total_ms,ns_per_order\n";
+        results << std::put_time(std::localtime(&now), "%F %T") << ','
+                << rows.size() << ',' << ms << ',' << nsPerOrder << '\n';
+        std::cout << "Saved to results.csv\n";
+    }
 }
