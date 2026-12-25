@@ -32,9 +32,6 @@ class Order {
         
 
     private:
-        // to create a new order with a unique next id
-        static inline int nextOrderID = 0;
-
         Side side_;
         OrderType orderType_;
         uint64_t price_;

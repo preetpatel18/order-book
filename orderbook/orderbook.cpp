@@ -42,7 +42,7 @@ namespace {
     // LINEAR SEARCH. Time: O(n), Space: O(1)
     // IDs are not sorted (the book is sorted by price), so check one by one.
     int findById(std::vector<Order>& book, uint32_t id) {
-        for (int i = 0; i < (book.size()); ++i) {
+        for (int i = 0; i < static_cast<int>(book.size()); ++i) {
             if (book[i].getOrderID() == id) return i;
         }
         return -1;
@@ -134,12 +134,12 @@ void OrderBook::matchOrders()
 void OrderBook::printOrders()
 {
     std::cout << "--- ASKS ---\n";
-    for (int i = 0; i < _asks.size(); ++i) {
+    for (int i = 0; i < static_cast<int>(_asks.size()); ++i) {
         printOrder(_asks[i]);
     }
 
     std::cout << "--- BIDS ---\n";
-    for (int i = _bids.size() - 1; i >= 0; --i) {
+    for (int i = static_cast<int>(_bids.size()) - 1; i >= 0; --i) {
         printOrder(_bids[i]);
     }
 }
