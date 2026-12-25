@@ -133,12 +133,14 @@ void OrderBook::matchOrders()
 
 void OrderBook::printOrders()
 {
-    for (auto &bid : _bids) {
-        printOrder(bid);
+    std::cout << "--- ASKS ---\n";
+    for (int i = 0; i < _asks.size(); ++i) {
+        printOrder(_asks[i]);
     }
 
-    for (auto &ask : _asks) {
-        printOrder(ask);
+    std::cout << "--- BIDS ---\n";
+    for (int i = _bids.size() - 1; i >= 0; --i) {
+        printOrder(_bids[i]);
     }
 }
 
@@ -151,24 +153,49 @@ void OrderBook::printOrders()
     If fulMatch is true, it requires a full match of the quantity.
     Returns an iterator to the matching order if found, otherwise returns an invalid iterator.
 */
+
+// best price is at the back
+// fill or kill also scans for enough quantity: O(n) time complexity, O(1) space complexity
+// that costs about O(k * n) where k is the number of orders in the book
 OrderIterator OrderBook::findMatch(OrderIterator orderIt, int quantity, bool fulMatch)
 {
-    // Market Order
-    
-    // Limit Order
-    return OrderIterator();
+    std::vector<Order> &otherBook = orderIt -> getSide() == Side::Buy ? _asks : _bids;
+    if (otherBook.empty() || !crosses(*orderIt, otherBook.back())) {
+        return otherBook.end();
+    }
+    if(fulMatch) {
+        int64_t remainQuantity= quantity;
+        for (int i = otherBook.size() - 1; i >= 0 && remainQuantity > 0 && crosses(*orderIt, otherBook[i]); --i) {
+            remainQuantity -= otherBook[i].getQuantity();
+        }
+        if(remainQuantity > 0)return otherBook.end();
+    }
+    return otherBook.end()-1;
 }
 
 void OrderBook::executeOrder(OrderIterator &order, OrderIterator &matchIt)
 {
+    uint64_t incoming = order->getQuantity();
+    uint64_t resting = matchIt->getQuantity();
+    uint64_t traded = incoming < resting ? incoming : resting;
+
+    order->setQuantity(incoming - traded);
+    matchIt->setQuantity(resting - traded);
+    std::cout << "TRADE " << traded << " @" << matchIt->getPrice() 
+              << " incoming #" << order->getOrderID()   
+              << " resting #" << matchIt->getOrderID()
+              << std::endl;
+    
+    if(matchIt->getQuantity() == 0) {
+        std::vector<Order> &otherBook = order -> getSide() == Side::Buy ? _asks : _bids;
+        otherBook.pop_back();
+        matchIt = otherBook.end();
+    }
 }
 
 void OrderBook::printOrder(Order &order)
 {
-    std::cout << "Order ID: " << order.getOrderID()
-              << ", Type: " << static_cast<int>(order.getOrderType())
-              << ", Side: " << (order.getSide() == Side::Buy ? "BUY" : "SELL")
-              << ", Price: " << order.getPrice()
-              << ", Quantity: " << order.getQuantity()
-              << std::endl;
+   std::cout << '#' << order.getOrderID()
+              << (order.getSide() == Side::Buy ? " BUY  " : " SELL ")
+              << order.getQuantity() << " @ " << order.getPrice() << '\n';
 }
