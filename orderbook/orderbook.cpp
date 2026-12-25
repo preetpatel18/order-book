@@ -85,29 +85,21 @@ void OrderBook::addOrder(Side side, OrderType type, int32_t price, int quantity)
 // Could be Simpler
 void OrderBook::cancelOrder(int orderId)
 {
-    bool found = false;
-    if (!_bids.empty()) {
-        for (int i = 0; i < _bids.size(); i++) {
-            if (_bids[i].getOrderID() == orderId) {
-                _bids.erase(_bids.begin() + i);
-                found = true;
-                break;
-            }
-        }
-    }
-    if (!_asks.empty() && !found) {
-        for (int i = 0; i < _asks.size(); i++) {
-            if (_asks[i].getOrderID() == orderId) {
-                _asks.erase(_asks.begin() + i);
-                found = true;
-                break;
-            }
-        }
+    int index = findById(_bids, orderId);
+    if(index != -1) {
+        _bids.erase(_bids.begin() + index);
+        std::cout << "Order ID " << orderId << " canceled from bids." << std::endl;
+        return;
     }
 
-    if (!found) {
-        std::cerr << "Order ID " << orderId << " not found." << std::endl;
+    index = findById(_asks, orderId);
+    if(index != -1) {
+        _asks.erase(_asks.begin() + index);
+        std::cout << "Order ID " << orderId << " canceled from asks." << std::endl;
+        return;
     }
+
+    std::cerr << "Order ID " << orderId << " not found." << std::endl;
 }
 
 void OrderBook::matchOrders()
