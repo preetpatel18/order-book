@@ -24,6 +24,21 @@ namespace {
         }
         return low;
     }
+
+
+    // INSERTION (one step of insertion sort))
+    // O(n) Time Complexity, Space: O(1)
+    void insertSorted(std::vector<Order>& book, Order order) {
+        int t = findInsertIndex(book, order.getPrice(), order.getSide());
+        book.push_back(order);
+
+        for (int i = book.size()-1; i > t; --i) {
+            Order temp = book[i];
+            book[i] = book[i-1];
+            book[i-1] = temp;
+        }
+    }
+    
 }
 
 // ik this is incorrect -> Need to be able to use execute order and set everything up!
@@ -32,10 +47,10 @@ void OrderBook::addOrder(Side side, OrderType type, int32_t price, int quantity)
     Order order (side, type, price, quantity);
     
     if (side == Side::Buy) {
-       _bids.insert(_bids.begin(), order);
+       insertSorted(_bids, order);
        std::cout << "Added Buy Order: " << order.getOrderID() << std::endl;
     } else {
-       _asks.insert(_asks.begin(), order);
+       insertSorted(_asks, order);
        std::cout << "Added Sell Order: " << order.getOrderID() << std::endl;
     }
 }
