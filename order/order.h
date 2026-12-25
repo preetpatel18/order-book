@@ -3,32 +3,30 @@
 
 #include <cstdint>
 
-enum class Side {
-    Buy, Sell
-}; // Bids, Asks
+enum class Side { Buy, Sell }; // Bids, Asks
 
 enum class OrderType {
     Limit,
     Market, 
-    GoodTillCanceled, 
+    FillAndKill_Limit, 
     FillOrKill_Limit
 };
 
 class Order {
     public:
-        Order(Side side, OrderType orderType ,int32_t price, uint32_t quantity);
+        Order(Side side, OrderType orderType ,uint64_t price, uint32_t quantity);
         
         // GETTERS
         Side getSide();
         OrderType getOrderType();
-        int32_t getPrice();
+        uint64_t getPrice();
         uint64_t getQuantity();
         uint32_t getOrderID();
 
         // SETTERS
         void setSide(Side side);
         void setOrderType(OrderType orderType);
-        void setPrice(int32_t price);
+        void setPrice(uint64_t price);
         void setQuantity(uint64_t quantity);
         void setOrderID(uint32_t id);
         
@@ -39,9 +37,10 @@ class Order {
 
         Side side_;
         OrderType orderType_;
-        int32_t price_;
-        uint32_t quantity_;
-        uint16_t orderID_;
+        uint64_t price_;
+        uint64_t quantity_;
+        static inline uint32_t nextOrderID = 0;
+        uint32_t orderID_;
         
 };
 

@@ -6,9 +6,11 @@ void OrderBook::addOrder(Side side, OrderType type, int32_t price, int quantity)
     Order order (side, type, price, quantity);
     
     if (side == Side::Buy) {
-        _bids.push_back(order);
+       _bids.insert(_bids.begin(), order);
+       std::cout << "Added Buy Order: " << order.getOrderID() << std::endl;
     } else {
-        _asks.push_back(order);
+       _asks.insert(_asks.begin(), order);
+       std::cout << "Added Sell Order: " << order.getOrderID() << std::endl;
     }
 }
 
@@ -57,8 +59,19 @@ void OrderBook::printOrders()
 }
 
 // Private helper Functions
+
+// Find Match:
+/*
+    This function searches for a matching order for the given order iterator.
+    It looks for an order with the specified quantity.
+    If fulMatch is true, it requires a full match of the quantity.
+    Returns an iterator to the matching order if found, otherwise returns an invalid iterator.
+*/
 OrderIterator OrderBook::findMatch(OrderIterator orderIt, int quantity, bool fulMatch)
 {
+    // Market Order
+    
+    // Limit Order
     return OrderIterator();
 }
 

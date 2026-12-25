@@ -16,12 +16,15 @@ class OrderBook {
         void printOrders();
 
     private:
+        // Push from Top and Pop From Bottom:
+        // Iterator: Push from Beginning (Begin) and Pop from the end (end) function
         std::vector<Order> _bids;
+        // Push from Bottom and Pop From Top: 
         std::vector<Order> _asks;
+
         OrderIterator findMatch(OrderIterator orderIt, int quantity, bool fulMatch = false);
         void executeOrder(OrderIterator &order, OrderIterator &matchIt);
         void printOrder(Order& order);
-
 };
 
 #endif // ORDERBOOK_H
